@@ -1,1 +1,155 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>رسالة خاصة</title>
+    <style>
+        :root {
+            --burgundy: #4a0e18;
+            --burgundy-dark: #22050b;
+            --cream: #fbf3e4;
+            --gold: #d4af37;
+            --ink: #3c161d;
+        }
+        * { box-sizing: border-box; }
+        body {
+            margin: 0;
+            padding: 0 80px;
+            background: linear-gradient(180deg, #120407 0%, var(--burgundy) 34%, var(--cream) 56%, var(--cream) 100%);
+            color: var(--ink);
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            text-align: center;
+            overflow-x: hidden;
+        }
+        .gate {
+            position: fixed;
+            inset: 0;
+            background: radial-gradient(circle at top, #5d1220, #160408 75%);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 16px;
+            z-index: 999;
+            padding: 24px;
+            transition: opacity 0.45s ease, visibility 0.45s ease;
+        }
+        .gate.hidden { opacity: 0; visibility: hidden; pointer-events: none; }
+        .gate h1 { color: var(--cream); margin: 0; font-size: 1.7rem; }
+        .gate p { color: #e8cfa4; margin: 0; max-width: 360px; line-height: 1.7; }
+        .seal-btn {
+            background: var(--burgundy-dark);
+            border: none;
+            padding: 12px 26px;
+            border-radius: 999px;
+            color: var(--gold);
+            font-weight: bold;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            cursor: pointer;
+            box-shadow: 0 6px 20px rgba(0,0,0,0.4);
+            margin-top: 10px;
+        }
+        .candle-flame {
+            font-size: 2.2rem;
+            filter: drop-shadow(0 0 10px var(--gold));
+            animation: flicker 1.8s infinite alternate ease-in-out;
+        }
+        @keyframes flicker {
+            0% { transform: scale(0.95); opacity: 0.8; }
+            100% { transform: scale(1.05); opacity: 1; }
+        }
+        .container {
+            max-width: 680px;
+            margin: 140px auto 40px;
+            position: relative;
+        }
+        .letter {
+            background: var(--cream);
+            padding: 50px 45px;
+            border-radius: 12px;
+            box-shadow: 0 16px 40px rgba(74, 14, 24, 0.22);
+            border: 1px solid #eedecc;
+            position: relative;
+        }
+        .title {
+            color: var(--burgundy);
+            font-size: 1.85rem;
+            margin-bottom: 25px;
+            line-height: 1.4;
+            font-weight: 700;
+        }
+        .body-text {
+            color: var(--ink);
+            font-size: 1.15rem;
+            line-height: 1.9;
+            margin-bottom: 35px;
+            word-wrap: break-word;
+        }
+        .audio-section {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 15px;
+            border-top: 1px solid #e3d2bf;
+            padding-top: 25px;
+            margin-top: 25px;
+        }
+        .audio-label {
+            color: #723c46;
+            font-size: 0.95rem;
+            font-weight: 500;
+        }
+        audio {
+            max-width: 320px;
+            filter: sepia(0.3) saturate(0.6);
+        }
+    </style>
+</head>
+<body>
+    <div class="gate" id="gate">
+        <div class="candle-flame">🕯️</div>
+        <h1>رسالة خاصة</h1>
+        <p>مغلقة بعناية وبداخـلها كل المشاعر</p>
+        <button class="seal-btn" onclick="openLetter()">
+            <span>اضغطي على الظرف لفتح الرسالة</span>
+        </button>
+    </div>
 
+    <div class="container">
+        <article class="letter">
+            <h1 class="title">إلى أغلى ما أملك ❤️</h1>
+            <div class="body-text">
+                كل عام وأنتي بخير، كل عام وأنتي قطعة من قلبي وروحي، كل عام وأنتي أجمل أقداري، أحبك أكثر مما تتخيلين.
+            </div>
+            <div class="audio-section">
+                <span class="audio-label">لحظاتنا</span>
+                <input type="file" id="audioLoader" accept="audio/*" style="display: none;" onchange="loadAudio(this)" />
+                <button onclick="document.getElementById('audioLoader').click()" style="padding: 6px 12px; background: #e3d2bf; border: none; border-radius: 4px; cursor: pointer;">اختيار ملف صوتي</button>
+            </div>
+            <audio id="audioPlayer" controls style="margin-top: 15px; display: none;"></audio>
+        </article>
+    </div>
+
+    <script>
+        function openLetter() {
+            const gate = document.getElementById('gate');
+            gate.classList.add('hidden');
+        }
+        function loadAudio(input) {
+            if (input.files && input.files[0]) {
+                const reader = new FileReader();
+                const player = document.getElementById('audioPlayer');
+                reader.onload = function(e) {
+                    player.src = e.target.result;
+                    player.style.display = 'block';
+                    player.play();
+                }
+                reader.readAsDataURL(input.files[0]);
+            }
+        }
+    </script>
+</body>
+</html>
